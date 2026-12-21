@@ -1,54 +1,48 @@
 [简体中文](README.md) · **English**
 
-![MonetVoice · Windows   /   Speech + conversation](assets/banner.svg)
+![MonetVoice · Local AI voice   /   GPT-SoVITS v2   /   Windows](assets/banner.svg)
 
 # MonetVoice
 
-Voice a scene on Windows, change the delivery between lines and interrupt a reply during live conversation.
+MonetVoice is a local, extensible AI voice studio for Windows. **GPT-SoVITS v2** supplies the default voice synthesis. Use it to hear one line, connect a recognizer and a language model for live conversation, or cast a narrator and several characters for an audiobook.
+
+The desktop app shown here is **MonetVoice 3.2**. Its default engine setup targets the **GPT-SoVITS-v2-240821** distribution. The app and the voice model have separate version numbers.
+
+## One voice, two deliveries
+
+Start with a clean, authorized recording of one speaker, 3 to 10 seconds long. Enter the exact transcript and preview it in voice tuning. Bind a cheerful reference and a gentle one to the same character, then try these lines in the studio.
+
+> [开心] 雨停了，我们去海边拍照吧！<br>
+> [温柔] 带上相机，慢慢走，等一场日落。
+
+The speaker starts with an excited invitation to the beach, then slows down to suggest waiting for sunset. Tags select a reference and are removed before speech. Missing emotions fall back to the default recording. Press **Enter** to speak, **Esc** to interrupt, or save the latest take as WAV.
 
 ![MonetVoice · Interface tour](assets/tour.gif)
 
-> The dialogue and chapter are fictional. This silent tour uses no paid inference and makes no latency claim.
+*The silent tour uses fictional dialogue and chapters.*
 
-**Full-size screenshots**  [Start with a script](assets/view-1.png) · [Adjust pace and pauses](assets/view-2.png) · [Review a sample exchange](assets/view-3.png) · [Preview a chapter](assets/view-4.png)
+## What you can change
 
-## Features
+- **Synthesis.** Import compatible GPT-SoVITS v2 character weights and tune speed, pauses, temperature and Top-K. Windows SAPI works for short prompts. Kokoro INT8 is another local option.
+- **Recognition.** Zipformer produces live Chinese captions. If streaming recognition is unavailable, FunASR can transcribe a complete utterance.
+- **Conversation.** Connect local Ollama or a compatible remote endpoint. You can change the language model and keep the same voice.
+- **Integration.** The local HTTP service and companion Python SDK let other programs list voices, transcribe audio, receive streamed PCM and interrupt synthesis.
 
-| Tool | What you can do |
-|---|---|
-| **Speech studio** | Tag lines with emotions, pair a voice with your own reference and transcript, then save the result as WAV. |
-| **Live conversation** | Use push-to-talk or continuous mode, follow streaming captions and interrupt by speaking or pressing Esc. |
-| **Delivery** | Tune speed, temperature, Top-K and pauses. Compare presets or learn timing from authorized samples while preserving the original weights. |
-| **Audiobooks** | Import TXT, Markdown, EPUB or DOCX, check chapters and casting, then export MP3, M4B or WAV. |
-| **Diagnostics** | Compare end-of-speech, first text and first audio timings against dropouts to isolate delays. |
-| **Engine choice** | Select GPT-SoVITS, Kokoro or Windows SAPI independently of a chat provider such as local Ollama. |
+## Conversations and long reads
 
-## Hear the first line
+Press **Space** to start or finish an utterance and **Ctrl+M** for continuous conversation. Synthesis can begin as soon as the first sentence arrives. The timing view separates silence detection, first model output, first audio and playback gaps.
 
-Select a configured local voice in the speech studio. Try the two lines below. Distinct delivery depends on having matching reference recordings for the voice.
-
-> [开心]雨停了，我们去拍照吧！[温柔]不用赶，慢慢来。
-
-The first tag asks for a cheerful invitation to take photos. The second asks for a gentle reassurance. Press **Enter** to speak or **Esc** to stop. Save the latest synthesis as WAV. Use only your own recordings or voices you have explicit permission to use.
-
-## Try a conversation
-
-Connect local Ollama or configure a compatible chat service. In live conversation, press **Space** to begin and end recording. **Ctrl+M** toggles continuous conversation. The latency view in engine statistics measures time from end of speech to first playback, including silence detection.
-
-## What leaves the computer
-
-The Qt client captures and plays audio. A local Python service runs recognition and synthesis. GPT-SoVITS v2 requires a separate runtime, weights and reference recordings. System voices and an optional Kokoro installation are also available. Remote chat providers receive conversation content. Online speech providers receive text to read aloud. Check both choices before using private material.
-
-
-### Inside the app
+For TXT, Markdown, EPUB and DOCX, preview the chapters and check who reads each line before exporting MP3, M4B or WAV.
 
 <p align="center">
-<a href="assets/view-1.png"><img src="assets/view-1.png" width="48%" alt="Start with a script"></a>
-<a href="assets/view-4.png"><img src="assets/view-4.png" width="48%" alt="Preview a chapter"></a>
+<a href="assets/view-2.png"><img src="assets/view-2.png" width="48%" alt="Voice settings"></a>
+<a href="assets/view-4.png"><img src="assets/view-4.png" width="48%" alt="Audiobook chapters"></a>
 </p>
+
+[Speech studio](assets/view-1.png) · [Live conversation](assets/view-3.png)
+
+**What stays local depends on your choices.** Remote chat services receive conversation content. Edge online speech receives the text to read aloud. Model weights, runtimes and reference recordings are separate dependencies.
 
 ---
 
-This preview contains documentation only. The walkthrough assumes an existing development build. No download is available here.
-
-[Security and privacy](SECURITY.md)
+This repository showcases the app. Source code and installers are not included. [Security and privacy](SECURITY.md)
