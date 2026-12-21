@@ -1,0 +1,41 @@
+# Build & portable distribution outputs
+build-release/
+models/
+local-data/
+build-debug/
+build/
+dist/
+*.user
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+
+# IDE & OS
+.vs/
+.vscode/
+.idea/
+*.log
+*.wav
+*.mp3
+Thumbs.db
+.DS_Store
+
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+local.properties
+*.log
+*.db
+*.sqlite*
+*.jsonl
+__pycache__/
+*.pyc

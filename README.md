@@ -1,8 +1,18 @@
-**简体中文** · [English](README.en.md)
+<h1 align="center">MonetVoice // GPT-SoVITS v2</h1>
+<p align="center"><em>在本地调一个声音，用它对话，或者让几个角色一起读完一本书。</em></p>
+<p align="center">
+<img alt="platform Windows" src="https://img.shields.io/badge/platform-Windows-40566b?style=flat-square">
+<img alt="stack Qt 6 + Python" src="https://img.shields.io/badge/stack-Qt%206%20%2B%20Python-52665e?style=flat-square">
+<img alt="license GPLv3" src="https://img.shields.io/badge/license-GPLv3-665c50?style=flat-square">
+</p>
+<p align="center">简体中文 &nbsp; / &nbsp; <a href="README.en.md">English</a></p>
+<p align="center"><a href="#features">功能</a> &nbsp; · &nbsp; <a href="#demo">演示</a> &nbsp; · &nbsp; <a href="#build">构建与测试</a> &nbsp; · &nbsp; <a href="#license">许可</a></p>
 
-![MonetVoice · Local AI voice   /   GPT-SoVITS v2   /   Windows](assets/banner.svg)
+<p align="center">
+<a href="assets/view-1.png"><img src="assets/view-1.png" width="92%" alt="MonetVoice 1"></a>
+</p>
 
-# MonetVoice
+<a id="features"></a>
 
 MonetVoice 是我在 Windows 上做的本地 AI 语音工作台。它默认用 **GPT-SoVITS v2** 合成声音。可以只输入一句话听效果，也可以接上语音识别和对话模型，戴上耳机连续聊，或者给整本书分配旁白和角色。
 
@@ -16,10 +26,6 @@ MonetVoice 是我在 Windows 上做的本地 AI 语音工作台。它默认用 *
 > [温柔] 带上相机，慢慢走，等一场日落。
 
 标签用来选参考音频，朗读时会去掉。缺少对应情绪的录音时，角色会沿用默认参考。按 **Enter** 朗读，**Esc** 打断，满意了就把最近一次合成保存成 WAV。
-
-![MonetVoice · 界面演示](assets/tour.gif)
-
-*动图展示语音台、调音、对话和有声书。台词和章节是演示数据，GIF 不含声音。*
 
 ## 哪些部分可以换
 
@@ -43,6 +49,36 @@ MonetVoice 是我在 Windows 上做的本地 AI 语音工作台。它默认用 *
 
 **本地运行的范围** 取决于所选引擎。远程对话接口会收到对话内容，Edge 在线语音会收到待朗读文本。模型权重、运行环境和参考录音均需另行准备。
 
----
+<a id="demo"></a>
 
-这里只展示功能和界面，暂不提供源码或安装包。[安全与隐私](SECURITY.md)
+<details>
+<summary>演示 · GIF</summary>
+
+![MonetVoice · 演示](assets/tour.gif)
+
+*动图展示语音台、调音、对话和有声书。台词和章节是演示数据，GIF 不含声音。*
+
+</details>
+
+<a id="build"></a>
+
+## 构建与测试
+
+[src](src) · [backend](backend) · [sdk](sdk)
+
+桌面端用 VS 2022 x64 开发者 PowerShell、CMake、Ninja 和 Qt 6.6.2 MSVC 构建。另备 GPT-SoVITS-v2-240821，把 MONETVOICE_GSV_ROOT 指向含 runtime/python.exe 的整合包根目录。权重和参考录音需自行准备。添加合成引擎可从 [提供器接口](backend/speech_providers.py) 入手。Edge 语音仅在配置 MONETVOICE_EDGE_TOKEN 后注册。
+
+~~~powershell
+$env:Path = "C:\Qt\6.6.2\msvc2019_64\bin;$env:Path"
+.\scripts\build.cmd -DCMAKE_PREFIX_PATH=C:/Qt/6.6.2/msvc2019_64
+ctest --test-dir build-release --output-on-failure
+python -m unittest discover -s tests
+~~~
+
+<a id="license"></a>
+
+## 许可
+
+项目源码按 [GNU GPL v3.0](LICENSE)（GPL-3.0-only）发布。分发修改版时，请按许可提供对应源码。第三方组件保留各自的许可。
+
+[安全与隐私](SECURITY.md)
